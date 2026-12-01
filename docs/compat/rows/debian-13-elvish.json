@@ -153,12 +153,12 @@
       ]
     }
   },
-  "kernel": "7.0.0-1017-azure",
+  "kernel": "7.0.0-1020-azure",
   "label": "debian-13-elvish",
-  "latency_ms": 35,
+  "latency_ms": 57,
   "machine": "x86_64",
   "python": "3.13.5",
-  "recorded_at": "2026-11-01",
+  "recorded_at": "2026-12-01",
   "recorded_by": "ci",
   "schema": 1,
   "shell": "elvish 0.21.0+Debian-2+b7",

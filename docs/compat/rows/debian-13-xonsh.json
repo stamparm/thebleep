@@ -57,7 +57,7 @@
     "git_typo": {
       "correction": "git status",
       "exit_status": 1,
-      "output": "xonsh: For full traceback set: $XONSH_SHOW_TRACEBACK = True\nxonsh: subprocess mode: command not found: 'gti'\nDid you mean one of the following?\n    git:   Command (git)\n    tic:   Command (tic)\n    tr:    Command (tr)\n    tty:   Command (tty)\n    gzip:  Command (gzip)",
+      "output": "xonsh: For full traceback set: $XONSH_SHOW_TRACEBACK = True\nxonsh: subprocess mode: command not found: 'gti'\nDid you mean one of the following?\n    git:  Command (git)\n    tic:  Command (tic)\n    tr:   Command (tr)\n    tty:  Command (tty)\n    ptx:  Command (ptx)",
       "ran": "gti status",
       "rule": "no_command",
       "status": "ok",
@@ -68,7 +68,7 @@
     "ls_typo": {
       "correction": "ls -la",
       "exit_status": 1,
-      "output": "xonsh: For full traceback set: $XONSH_SHOW_TRACEBACK = True\nxonsh: subprocess mode: command not found: 'sl'\nDid you mean one of the following?\n    ls:  Alias\n    ln:  Command (ln)\n    sh:  Command (sh)\n    [:   Command ([)\n    sg:  Command (sg)",
+      "output": "xonsh: For full traceback set: $XONSH_SHOW_TRACEBACK = True\nxonsh: subprocess mode: command not found: 'sl'\nDid you mean one of the following?\n    ls:  Alias\n    nl:  Command (nl)\n    sg:  Command (sg)\n    ln:  Command (ln)\n    [:   Command ([)",
       "ran": "sl -la",
       "rule": "no_command",
       "status": "ok",
@@ -152,12 +152,12 @@
       ]
     }
   },
-  "kernel": "7.0.0-1017-azure",
+  "kernel": "7.0.0-1020-azure",
   "label": "debian-13-xonsh",
-  "latency_ms": 58,
+  "latency_ms": 55,
   "machine": "x86_64",
   "python": "3.13.5",
-  "recorded_at": "2026-11-01",
+  "recorded_at": "2026-12-01",
   "recorded_by": "ci",
   "schema": 1,
   "shell": "xonsh 0.19.4",

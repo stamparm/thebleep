@@ -151,12 +151,12 @@
       ]
     }
   },
-  "kernel": "7.0.0-1017-azure",
+  "kernel": "7.0.0-1018-aws",
   "label": "alpine",
-  "latency_ms": 117,
+  "latency_ms": 76,
   "machine": "x86_64",
   "python": "3.14.10",
-  "recorded_at": "2026-11-01",
+  "recorded_at": "2026-12-01",
   "recorded_by": "ci",
   "schema": 1,
   "shell": "sh sh",

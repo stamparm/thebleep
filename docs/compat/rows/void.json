@@ -151,12 +151,12 @@
       ]
     }
   },
-  "kernel": "7.0.0-1017-azure",
+  "kernel": "7.0.0-1020-azure",
   "label": "void",
-  "latency_ms": 84,
+  "latency_ms": 91,
   "machine": "x86_64",
-  "python": "3.14.8",
-  "recorded_at": "2026-11-01",
+  "python": "3.14.10",
+  "recorded_at": "2026-12-01",
   "recorded_by": "ci",
   "schema": 1,
   "shell": "bash 5.3.0(1)-release",
