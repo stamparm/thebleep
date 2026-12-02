@@ -425,7 +425,7 @@ Ready. Nothing has been committed, tagged, pushed or published.
 
     git commit -am 'Release {version}'
     git push
-    git tag {version} && git push origin {version}
+    git tag -s {version} -m {version} && git push origin {version}
 
 Pushing the tag is what publishes: .github/workflows/release.yml builds the
 artifacts again from it, runs the checks, and uploads to PyPI through trusted
