@@ -154,14 +154,14 @@
   },
   "kernel": "11.0",
   "label": "netbsd",
-  "latency_ms": 140,
+  "latency_ms": 120,
   "machine": "amd64",
-  "python": "3.12.13",
-  "recorded_at": "2026-09-21",
+  "python": "3.12.14",
+  "recorded_at": "2026-12-02",
   "recorded_by": "ci",
   "schema": 1,
   "shell": "bash 5.3.15(1)-release",
   "source": "checkout",
   "system": "NetBSD 11.0",
-  "thebleep": "4.0.5"
+  "thebleep": "4.0.7"
 }

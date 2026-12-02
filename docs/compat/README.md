@@ -12,9 +12,9 @@ by a person running the same script on a machine CI cannot reach.
 
 ## Debian 13
 
-`debian-13` · bash 5.2.37(1)-release · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`debian-13` · bash 5.2.37(1)-release · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 47 ms, median of 5 runs, Python start included.
+Command-only correction in 34 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -36,9 +36,9 @@ Command-only correction in 47 ms, median of 5 runs, Python start included.
 
 ## Debian 13 (elvish)
 
-`debian-13-elvish` · elvish 0.21.0+Debian-2+b7 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`debian-13-elvish` · elvish 0.21.0+Debian-2+b7 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 57 ms, median of 5 runs, Python start included.
+Command-only correction in 37 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -60,9 +60,9 @@ Command-only correction in 57 ms, median of 5 runs, Python start included.
 
 ## Debian 13 (ksh93)
 
-`debian-13-ksh93` · ksh93 93u+m/1.0.10 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`debian-13-ksh93` · ksh93 93u+m/1.0.10 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 61 ms, median of 5 runs, Python start included.
+Command-only correction in 58 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -84,9 +84,9 @@ Command-only correction in 61 ms, median of 5 runs, Python start included.
 
 ## Debian 13 (mksh)
 
-`debian-13-mksh` · mksh 59 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`debian-13-mksh` · mksh 59 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 61 ms, median of 5 runs, Python start included.
+Command-only correction in 50 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -108,9 +108,9 @@ Command-only correction in 61 ms, median of 5 runs, Python start included.
 
 ## Debian 13 (xonsh)
 
-`debian-13-xonsh` · xonsh 0.19.4 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`debian-13-xonsh` · xonsh 0.19.4 · Python 3.13.5 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 55 ms, median of 5 runs, Python start included.
+Command-only correction in 44 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -132,9 +132,9 @@ Command-only correction in 55 ms, median of 5 runs, Python start included.
 
 ## Ubuntu 24.04.5 LTS
 
-`ubuntu-24.04` · bash 5.2.21(1)-release · Python 3.12.3 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`ubuntu-24.04` · bash 5.2.21(1)-release · Python 3.12.3 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 40 ms, median of 5 runs, Python start included.
+Command-only correction in 56 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -180,9 +180,9 @@ Command-only correction in 45 ms, median of 5 runs, Python start included.
 
 ## Ubuntu 26.04.1 LTS · GitHub runner
 
-`ubuntu-runner` · bash 5.3.9(1)-release · Python 3.12.16 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`ubuntu-runner` · bash 5.3.9(1)-release · Python 3.12.16 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 57 ms, median of 5 runs, Python start included.
+Command-only correction in 69 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -204,9 +204,9 @@ Command-only correction in 57 ms, median of 5 runs, Python start included.
 
 ## Ubuntu 24.04.4 LTS on WSL 2
 
-`ubuntu-wsl` · bash 5.2.21(1)-release · Python 3.12.3 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`ubuntu-wsl` · bash 5.2.21(1)-release · Python 3.12.3 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 1897 ms, median of 5 runs, Python start included.
+Command-only correction in 1911 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -226,11 +226,11 @@ Command-only correction in 1897 ms, median of 5 runs, Python start included.
 | `npm run bulid` | `npm run bulid` | ✅ `npm run build` |
 | `cargo biuld` |  | ➖ cargo is not installed |
 
-## Fedora Linux 44
+## Fedora Linux 45
 
-`fedora` · bash 5.3.9(1)-release · Python 3.14.8 · The Bleep 4.0.7 · recorded 2026-11-01 by ci from checkout
+`fedora` · bash 5.3.15(1)-release · Python 3.15.2 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 78 ms, median of 5 runs, Python start included.
+Command-only correction in 40 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -252,9 +252,9 @@ Command-only correction in 78 ms, median of 5 runs, Python start included.
 
 ## AlmaLinux 9.9
 
-`almalinux-9` · bash 5.1.8(1)-release · Python 3.9.25 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`almalinux-9` · bash 5.1.8(1)-release · Python 3.9.25 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 60 ms, median of 5 runs, Python start included.
+Command-only correction in 65 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -276,9 +276,9 @@ Command-only correction in 60 ms, median of 5 runs, Python start included.
 
 ## Arch Linux
 
-`arch` · bash 5.3.20(1)-release · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`arch` · bash 5.3.20(1)-release · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 55 ms, median of 5 runs, Python start included.
+Command-only correction in 81 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -300,9 +300,9 @@ Command-only correction in 55 ms, median of 5 runs, Python start included.
 
 ## openSUSE Tumbleweed
 
-`opensuse-tumbleweed` · bash 5.3.20(1)-release · Python 3.13.18 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`opensuse-tumbleweed` · bash 5.3.20(1)-release · Python 3.13.18 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 55 ms, median of 5 runs, Python start included.
+Command-only correction in 46 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -324,9 +324,9 @@ Command-only correction in 55 ms, median of 5 runs, Python start included.
 
 ## Alpine Linux v3.24 (sh)
 
-`alpine` · sh sh · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`alpine` · sh sh · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 76 ms, median of 5 runs, Python start included.
+Command-only correction in 79 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -348,9 +348,9 @@ Command-only correction in 76 ms, median of 5 runs, Python start included.
 
 ## Void Linux
 
-`void` · bash 5.3.0(1)-release · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`void` · bash 5.3.0(1)-release · Python 3.14.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 91 ms, median of 5 runs, Python start included.
+Command-only correction in 69 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -372,7 +372,7 @@ Command-only correction in 91 ms, median of 5 runs, Python start included.
 
 ## FreeBSD 14.3-RELEASE (sh)
 
-`freebsd` · sh sh · Python 3.12.14 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`freebsd` · sh sh · Python 3.12.14 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
 Command-only correction in 65 ms, median of 5 runs, Python start included.
 
@@ -396,9 +396,9 @@ Command-only correction in 65 ms, median of 5 runs, Python start included.
 
 ## OpenBSD 7.9
 
-`openbsd` · ksh 5.2.14 · Python 3.13.14 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`openbsd` · ksh 5.2.14 · Python 3.13.14 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 260 ms, median of 5 runs, Python start included.
+Command-only correction in 290 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -420,9 +420,9 @@ Command-only correction in 260 ms, median of 5 runs, Python start included.
 
 ## NetBSD 11.0
 
-`netbsd` · bash 5.3.15(1)-release · Python 3.12.13 · The Bleep 4.0.5 · recorded 2026-09-21 by ci from checkout
+`netbsd` · bash 5.3.15(1)-release · Python 3.12.14 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 140 ms, median of 5 runs, Python start included.
+Command-only correction in 120 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -442,11 +442,11 @@ Command-only correction in 140 ms, median of 5 runs, Python start included.
 | `npm run bulid` |  | ➖ npm is not installed |
 | `cargo biuld` |  | ➖ cargo is not installed |
 
-## macOS 26.6.2
+## macOS 26.7.2
 
-`macos-arm64` · zsh 5.9 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-11-01 by ci from checkout
+`macos-arm64` · zsh 5.9 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 136 ms, median of 5 runs, Python start included.
+Command-only correction in 99 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -468,9 +468,9 @@ Command-only correction in 136 ms, median of 5 runs, Python start included.
 
 ## macOS 15.7.9
 
-`macos-intel` · zsh 5.9 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`macos-intel` · zsh 5.9 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 196 ms, median of 5 runs, Python start included.
+Command-only correction in 313 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -492,9 +492,9 @@ Command-only correction in 196 ms, median of 5 runs, Python start included.
 
 ## Windows Server 2025 (Git Bash)
 
-`windows-git-bash` · bash 5.3.15(2)-release · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`windows-git-bash` · bash 5.3.15(2)-release · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 106 ms, median of 5 runs, Python start included.
+Command-only correction in 111 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -508,7 +508,7 @@ Command-only correction in 106 ms, median of 5 runs, Python start included.
 | `./script.sh` without +x |  | ➖ no execute bit on Windows |
 | `cd Documnets` | `cd Documnets` | ✅ `cd Documents` |
 | `rm` a directory | `rm emptydir` | ✅ `rm -r emptydir` |
-| installed, not on PATH | `hellotool` | ✅ `'/c/Users/RUNNER~1/AppData/Local/Temp/thebleep-compat-sgio942w/home/.local/bin/hellotool'` |
+| installed, not on PATH | `hellotool` | ✅ `'/c/Users/RUNNER~1/AppData/Local/Temp/thebleep-compat-qaa_bxt2/home/.local/bin/hellotool'` |
 | `cd..` | `cd..` | ✅ `cd ..` |
 | `docker pss` | `docker pss` | ✅ `docker ps` |
 | `npm run bulid` | `npm run bulid` | ✅ `npm run build` |
@@ -516,9 +516,9 @@ Command-only correction in 106 ms, median of 5 runs, Python start included.
 
 ## Windows Server 2025 (PowerShell 5.1)
 
-`windows-powershell` · powershell 5.1.26100.33822 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`windows-powershell` · powershell 5.1.26100.33822 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 107 ms, median of 5 runs, Python start included.
+Command-only correction in 174 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|
@@ -540,9 +540,9 @@ Command-only correction in 107 ms, median of 5 runs, Python start included.
 
 ## Windows Server 2025 (PowerShell 7.6)
 
-`windows-pwsh` · pwsh 7.6.10 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-01 by ci from checkout
+`windows-pwsh` · pwsh 7.6.10 · Python 3.12.10 · The Bleep 4.0.7 · recorded 2026-12-02 by ci from checkout
 
-Command-only correction in 172 ms, median of 5 runs, Python start included.
+Command-only correction in 138 ms, median of 5 runs, Python start included.
 
 | slip | typed | answer |
 |---|---|---|

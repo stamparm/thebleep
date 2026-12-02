@@ -152,16 +152,16 @@
       ]
     }
   },
-  "kernel": "7.0.0-1017-azure",
+  "kernel": "7.0.0-1020-azure",
   "label": "fedora",
-  "latency_ms": 78,
+  "latency_ms": 40,
   "machine": "x86_64",
-  "python": "3.14.8",
-  "recorded_at": "2026-11-01",
+  "python": "3.15.2",
+  "recorded_at": "2026-12-02",
   "recorded_by": "ci",
   "schema": 1,
-  "shell": "bash 5.3.9(1)-release",
+  "shell": "bash 5.3.15(1)-release",
   "source": "checkout",
-  "system": "Fedora Linux 44 (Container Image)",
+  "system": "Fedora Linux 45 (Container Image)",
   "thebleep": "4.0.7"
 }
