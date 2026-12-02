@@ -42,7 +42,7 @@ case "${ID_LIKE:-} $ID" in
             python3 python3-venv python3-pip git sudo ca-certificates $extra \
             >/dev/null ;;
     *fedora*|*rhel*|*centos*)
-        dnf install -y -q python3 python3-pip git sudo >/dev/null ;;
+        dnf install -y -q python3 python3-pip git sudo util-linux >/dev/null ;;
     *arch*)
         pacman -Sy --noconfirm --quiet python git sudo >/dev/null ;;
     *suse*)

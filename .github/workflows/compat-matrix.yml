@@ -170,7 +170,7 @@ jobs:
           usesh: true
           envs: SOURCE
           prepare: |
-            /usr/sbin/pkg_add python312 py312-pip git-base sudo
+            /usr/sbin/pkg_add -uu python312 py312-pip git-base sudo
             ln -sf /usr/pkg/bin/python3.12 /usr/pkg/bin/python3
             useradd -m -s /bin/sh bleeper
             mkdir -p /usr/pkg/etc/sudoers.d
