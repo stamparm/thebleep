@@ -775,3 +775,21 @@ def test_git_clone_url_is_quoted(canary):
 
     assert git_clone_missing.match(command)
     assert canary(git_clone_missing.get_new_command(command)) == []
+
+
+@pytest.mark.skipif(sys.platform == 'win32', reason='needs a POSIX shell')
+@pytest.mark.usefixtures('no_memoize')
+def test_a_file_name_from_the_working_directory_is_quoted(canary, tmpdir,
+                                                          monkeypatch):
+    """`path_correction` answers a relative slip with a name read out of the
+    directory, and a clone decides what those names are. `x>y` is one dropped
+    key from `xy`, and unquoted it creates `y`."""
+    project = tmpdir.mkdir('files-project')
+    project.join('x>y').write('')
+    monkeypatch.chdir(str(project))
+
+    from thebleep.rules import path_correction
+
+    command = Command('cat xy', 'cat: xy: No such file or directory')
+    assert path_correction.match(command)
+    assert canary(path_correction.get_new_command(command)) == []

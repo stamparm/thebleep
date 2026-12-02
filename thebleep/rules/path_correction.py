@@ -26,8 +26,16 @@ rather than guessing past it. Every segment but the last must still be a
 directory to descend into; the last does not have to be, because `passwd` is
 a file.
 
+A relative name -- `cat READM.md`, `python3 mian.py`, `git add READNE.md` --
+is walked from the working directory, but only when the program's own message
+names it (`cat: READM.md: ...`, `cannot access 'somedirr'`, or python's
+`'/home/me/mian.py'`), which says that is where it looked. A line that moves
+first -- `cd`, `pushd`, `-C`, `--directory` -- looked somewhere else, and is
+left alone.
+
 """
 
+import os
 import re
 from pathlib import Path
 
@@ -44,6 +52,9 @@ from thebleep.utils import command_word_index, memoize, replace_argument
 # `Program Files` -- is the one that actually happens.
 _NEEDS_QUOTING = re.compile(r'[^\w@%+=:,./\\-]')
 
+# Words that mean a relative name was looked up somewhere other than here.
+_ELSEWHERE = frozenset(('cd', 'pushd', '-C', '--directory'))
+
 
 def _closest(name, entries):
     """The one entry `name` is a plausible slip of, or `None`.
@@ -59,12 +70,14 @@ def _closest(name, entries):
 
 
 def _walk(cwd, segments):
-    """`cwd` plus `segments`, spellchecked one piece at a time.
+    """`cwd` plus `segments`, spellchecked one piece at a time, and the
+    segments as corrected.
 
     `None` the moment a piece cannot be explained -- by being there already,
     or by being one plausible slip from something that is.
 
     """
+    names = list(segments)
     for index, segment in enumerate(segments):
         if segment in ('', '.'):
             continue
@@ -82,13 +95,14 @@ def _walk(cwd, segments):
             if found is None:
                 return None
             candidate = cwd / found
+            names[index] = found
 
         last = index == len(segments) - 1
         if not last and not candidate.is_dir():
             return None
         cwd = candidate
 
-    return cwd
+    return cwd, names
 
 
 def _fix(word):
@@ -111,11 +125,46 @@ def _fix(word):
         return None
 
     root = Path(expanded.anchor)
-    fixed = _walk(root, expanded.relative_to(root).parts)
-    if fixed is None or fixed == expanded:
+    walked = _walk(root, expanded.relative_to(root).parts)
+    if walked is None or walked[0] == expanded:
         return None
 
-    return str(fixed)
+    return str(walked[0])
+
+
+def _named(name, output):
+    """Whether the program's message names `name`: quoted, or between colons
+    the way `cat: READM.md: ...` does. A program's own name starts its line
+    and is neither."""
+    return bool(re.search(u"['‘`]{0}['’`]|: {0}:".format(re.escape(name)),
+                          output))
+
+
+def _fix_relative(word, output):
+    """The corrected spelling of the relative name `word`, or `None`.
+
+    Spelled as typed: `./`, `..` and a trailing separator stay where they
+    were, and only the slipped pieces change.
+
+    """
+    if word.startswith('-') or _NEEDS_QUOTING.search(word):
+        return None
+
+    try:
+        cwd = Path(os.getcwd())
+    except OSError:  # the directory was removed from under the shell
+        return None
+    if not (_named(word, output) or _named(str(cwd / word), output)):
+        return None
+    if (cwd / word).exists():
+        return None
+
+    separator = '\\' if os.name == 'nt' and '\\' in word else '/'
+    walked = _walk(cwd, re.split(r'[\\/]' if os.name == 'nt' else '/', word))
+    if walked is None:
+        return None
+    fixed = separator.join(walked[1])
+    return fixed if fixed != word else None
 
 
 @memoize
@@ -125,15 +174,25 @@ def _fixed_argument(command):
     # backslash as an escape character -- `C:\Users\you\ec\passwd` came back
     # as `C:Usersyouecpasswd`, no separators left to walk at all. Nothing
     # here needs shell-quote awareness; it needs the path as typed.
-    for part in command.script.split()[1:]:
-        fixed = _fix(part)
+    parts = command.script.split()
+    here = not any(part in _ELSEWHERE or part.startswith('--directory=')
+                   for part in parts)
+    start = command_word_index(parts)
+    for index, part in enumerate(parts[1:], 1):
+        fixed = _fix(part) or (here and index > start
+                               and _fix_relative(part, command.output))
         if fixed:
             return part, fixed
     return None
 
 
 def match(command):
-    return ('no such file or directory' in command.output.lower()
+    # git's pathspec wording is `git add`'s, `git rm`'s and `git stash`'s
+    # "no such file". checkout's own, `... known to git`, is a branch
+    # question and `git_checkout`'s. Both literals stay in this expression:
+    # the rule pack reads them from here to skip the rule.
+    return (('no such file or directory' in command.output.lower()
+             or 'did not match any files' in command.output)
             and bool(command.script_parts)
             # `cd` already gets this, directory-only and with its own
             # `cd_mkdir` fallback; asking again here would just duplicate it.
