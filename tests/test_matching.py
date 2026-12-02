@@ -225,6 +225,11 @@ class TestWhereTheKeysAre:
         them five keys apart."""
         assert matching.key_distance('y', 'z') <= matching.ADJACENT
 
+    def test_shift_held_reaches_the_same_neighbours(self):
+        assert matching.key_distance('N', 'M') == 1.0
+        assert matching.plausible('READNE.md', 'README.md')
+        assert matching.key_distance('a', 'A') > matching.ADJACENT
+
     def test_a_character_off_the_grid_is_not_called_a_slip(self):
         assert matching.key_distance('a', u'\u00e9') > matching.ADJACENT
 

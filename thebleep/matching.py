@@ -212,6 +212,11 @@ def key_distance(first, second):
     """
     if first == second:
         return 0.0
+    # With shift held the keys are the same keys: `READNE` is `README` with
+    # its neighbour hit, which the lowercase grid could not see. A case flip
+    # alone (`a` for `A`) is not a reach and stays off the grid.
+    if first.isupper() and second.isupper():
+        first, second = first.lower(), second.lower()
     if {first, second} == {'y', 'z'}:
         # the same physical key on QWERTY and QWERTZ
         return 1.0
