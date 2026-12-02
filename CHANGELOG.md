@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.0.8 — unreleased
+
+### Fixed
+
+- **A misspelled file next to you is corrected.** `cat READM.md`, `ls
+  somedirr`, `chmod +x scirpt.sh`, `python3 mian.py` and `git add READNE.md`
+  all said "No bleeps given": the path spellcheck only walked absolute and
+  `~` paths. A relative name is now walked from the working directory when
+  the program's own message names it, and never on a line that changes
+  directory first (`cd`, `pushd`, `-C`, `--directory`).
+
+- **A slip made with shift held is a slip.** The keyboard grid only knew
+  lowercase keys, so `READNE` was not one neighbour away from `README`.
+
 ## 4.0.7 — 2026-10-30
 
 ### Fixed
