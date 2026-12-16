@@ -1,5 +1,6 @@
 import os
-from thebleep.utils import command_word_index, for_app, replace_command_word
+from thebleep.utils import (command_word_index, for_app, raw_script_parts,
+                            replace_command_word)
 
 
 def _is_recursive(part):
@@ -24,5 +25,7 @@ def match(command):
 
 
 def get_new_command(command):
+    raw_parts = raw_script_parts(command.script)
+    start = command_word_index(raw_parts)
     return replace_command_word(
-        command.script, command_word_index(command.script_parts), 'prove -r')
+        command.script, start, u'{} -r'.format(raw_parts[start]))

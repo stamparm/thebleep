@@ -26,6 +26,12 @@ def test_get_new_command():
     assert new_command == 'apt-cache search foo'
 
 
+def test_absolute_path_is_preserved():
+    command = Command('/usr/bin/apt-get search foo', '')
+    assert match(command)
+    assert get_new_command(command) == '/usr/bin/apt-cache search foo'
+
+
 def test_prefixed_command_keeps_assignment():
     command = Command('APT_CONFIG=/tmp/config apt-get search foo', '')
     assert match(command)

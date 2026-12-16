@@ -1,5 +1,6 @@
 from thebleep.specific.sudo import sudo_support
-from thebleep.utils import command_word_index, for_app, replace_command_word
+from thebleep.utils import (command_word_index, for_app, raw_script_parts,
+                            replace_command_word)
 
 
 @sudo_support
@@ -11,5 +12,7 @@ def match(command):
 
 @sudo_support
 def get_new_command(command):
+    raw_parts = raw_script_parts(command.script)
+    start = command_word_index(raw_parts)
     return replace_command_word(
-        command.script, command_word_index(command.script_parts), 'cp -a')
+        command.script, start, u'{} -a'.format(raw_parts[start]))

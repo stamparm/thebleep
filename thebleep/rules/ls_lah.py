@@ -5,7 +5,8 @@
 # Example:
 # > ls
 # file.txt
-from thebleep.utils import command_word_index, for_app, replace_command_word
+from thebleep.utils import (command_word_index, for_app, raw_script_parts,
+                            replace_command_word)
 
 # The ways an `ls` says it failed rather than listed. A rule that answers any
 # output at all was answering these too:
@@ -36,8 +37,10 @@ def match(command):
 
 
 def get_new_command(command):
+    raw_parts = raw_script_parts(command.script)
+    start = command_word_index(raw_parts)
     return replace_command_word(
-        command.script, command_word_index(command.script_parts), 'ls -lah')
+        command.script, start, u'{} -lah'.format(raw_parts[start]))
 
 
 # The error check above is the whole point now; without the output there is

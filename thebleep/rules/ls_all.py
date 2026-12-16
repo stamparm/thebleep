@@ -9,7 +9,7 @@ suggestion that changes nothing, offered for a command that had not failed.
 
 """
 
-from thebleep.utils import (command_word_index, for_app,
+from thebleep.utils import (command_word_index, for_app, raw_script_parts,
                             replace_command_word)
 
 # Every way of saying "show me the hidden ones". `-A` adds nothing to any of
@@ -39,5 +39,7 @@ def get_new_command(command):
     # Keep the user's original quoting: `ls 'a;touch marker'` is one literal
     # path, and rebuilding it from `script_parts` would turn the semicolon
     # into shell syntax in the suggestion.
-    start = command_word_index(command.script_parts)
-    return replace_command_word(command.script, start, 'ls -A')
+    raw_parts = raw_script_parts(command.script)
+    start = command_word_index(raw_parts)
+    return replace_command_word(
+        command.script, start, u'{} -A'.format(raw_parts[start]))
