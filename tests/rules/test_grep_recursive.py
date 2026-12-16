@@ -13,3 +13,10 @@ def test_match():
 def test_get_new_command():
     assert get_new_command(Command('grep blah .', '')) == 'grep -r blah .'
     assert get_new_command(Command(u'grep café .', '')) == u'grep -r café .'
+    assert get_new_command(Command('grep foo bar/', '')) == 'grep -r foo bar/'
+    assert (get_new_command(Command('LC_ALL=C grep foo bar/', ''))
+            == 'LC_ALL=C grep -r foo bar/')
+    assert (get_new_command(Command('/usr/bin/grep foo bar/', ''))
+            == '/usr/bin/grep -r foo bar/')
+    assert (get_new_command(Command('  grep foo bar/', ''))
+            == '  grep -r foo bar/')
