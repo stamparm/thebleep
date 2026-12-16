@@ -47,3 +47,16 @@ def test_match(script, output):
                      'mkdir nonest && open nonest'])])
 def test_get_new_command(script, new_command, output):
     assert get_new_command(Command(script, output)) == new_command
+
+
+def test_environment_assignment_is_preserved():
+    assert (get_new_command(Command('FOO=open open foo.io', ''))
+            == ['FOO=open open http://foo.io'])
+    assert (get_new_command(Command(
+        'FOO=1 open nonest', 'The file nonest does not exist.\n'))
+        == ['touch nonest && FOO=1 open nonest',
+            'mkdir nonest && FOO=1 open nonest'])
+
+
+def test_url_with_scheme_is_not_prefixed():
+    assert get_new_command(Command('open https://foo.io', '')) == []

@@ -1,5 +1,5 @@
 from thebleep.utils import (command_word_index, get_all_executables,
-                            raw_script_parts)
+                            raw_script_parts, replace_command_word)
 from thebleep.specific.sudo import sudo_support
 from thebleep.rules.missing_space_before_subcommand import certain
 
@@ -27,7 +27,8 @@ def get_new_command(command):
     parts = raw_script_parts(command.script)
     start = command_word_index(parts)
     target = parts[start]
-    return command.script.replace(target, target.replace('-', ' ', 1), 1)
+    return replace_command_word(
+        command.script, start, target.replace('-', ' ', 1))
 
 
 priority = 4500

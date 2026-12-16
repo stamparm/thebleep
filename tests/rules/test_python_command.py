@@ -15,3 +15,5 @@ def test_get_new_command():
 def test_environment_assignment_is_preserved():
     assert (get_new_command(Command('PYTHONPATH=. ./test_sudo.py', ''))
             == 'PYTHONPATH=. python ./test_sudo.py')
+    assert (get_new_command(Command('PYTHONPATH=./test.py ./test.py', ''))
+            == 'PYTHONPATH=./test.py python ./test.py')

@@ -23,6 +23,8 @@ def test_environment_assignment_is_preserved():
     with patch('os.access', return_value=True):
         assert (get_new_command(Command('PATH=/tmp main --help', ''))
                 == 'PATH=/tmp ./main --help')
+        assert (get_new_command(Command('PATH=main main --help', ''))
+                == 'PATH=main ./main --help')
 
 
 def test_fish_and_a_file_that_is_not_executable(tmpdir, monkeypatch):

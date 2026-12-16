@@ -40,3 +40,5 @@ def test_get_new_command(script, result):
 def test_environment_assignment_is_preserved():
     assert get_new_command(Command('LN_OPTS= ln a b', '')) == \
         'LN_OPTS= ln -s a b'
+    assert get_new_command(Command('FOO=ln ln a b', '')) == \
+        'FOO=ln ln -s a b'

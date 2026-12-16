@@ -14,3 +14,5 @@ def test_get_new_command():
 def test_environment_assignment_is_preserved():
     assert (get_new_command(Command('CDPATH= cs /etc/', ''))
             == 'CDPATH= cd /etc/')
+    assert (get_new_command(Command('FOO=cs cs /etc/', ''))
+            == 'FOO=cs cd /etc/')

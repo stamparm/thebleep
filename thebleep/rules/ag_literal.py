@@ -1,4 +1,5 @@
-from thebleep.utils import for_app
+from thebleep.utils import (command_word_index, for_app, raw_script_parts,
+                            replace_command_word)
 
 
 @for_app('ag')
@@ -9,4 +10,7 @@ def match(command):
 
 
 def get_new_command(command):
-    return command.script.replace('ag', 'ag -Q', 1)
+    parts = raw_script_parts(command.script)
+    start = command_word_index(parts)
+    return replace_command_word(
+        command.script, start, u'{} -Q'.format(parts[start]))

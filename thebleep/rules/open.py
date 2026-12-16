@@ -8,7 +8,8 @@
 import re
 
 from thebleep.shells import shell
-from thebleep.utils import eager, for_app
+from thebleep.utils import (command_word_index, eager, for_app,
+                            raw_script_parts, replace_command_word)
 
 # A domain ends at the end of the word or at a slash; `config.server.json`
 # contains `.se` and is a file, not a site.
@@ -16,7 +17,9 @@ DOMAIN = re.compile(r'^www\.|\.(?:com|edu|info|io|ly|me|net|org|se)(?:/|$)')
 
 
 def is_arg_url(command):
-    return any(DOMAIN.search(part) for part in command.script_parts[1:])
+    parts = command.script_parts
+    start = command_word_index(parts)
+    return any(DOMAIN.search(part) for part in parts[start + 1:])
 
 
 @for_app('open', 'xdg-open', 'gnome-open', 'kde-open')
@@ -30,11 +33,22 @@ def match(command):
 def get_new_command(command):
     output = command.output.strip()
     if is_arg_url(command):
-        yield command.script.replace('open ', 'open http://')
+        raw_parts = raw_script_parts(command.script)
+        parts = command.script_parts
+        start = command_word_index(parts)
+        for index in range(start + 1, min(len(raw_parts), len(parts))):
+            if not DOMAIN.search(parts[index]):
+                continue
+            if parts[index].startswith(('http://', 'https://')):
+                continue
+            yield replace_command_word(
+                command.script, index, u'http://{}'.format(raw_parts[index]))
     elif output.startswith('The file ') and output.endswith(' does not exist.'):
         # The argument as *typed*, quoting and all -- taken off the script
         # rather than out of `script_parts`, so whatever quoting made it a
         # single word for `open` still makes it a single word for `touch`.
-        arg = command.script.split(' ', 1)[1]
+        raw_parts = raw_script_parts(command.script)
+        start = command_word_index(raw_parts)
+        arg = u' '.join(raw_parts[start + 1:])
         for option in ['touch', 'mkdir']:
             yield shell.and_(u'{} {}'.format(option, arg), command.script)

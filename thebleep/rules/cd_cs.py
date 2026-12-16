@@ -8,7 +8,7 @@
 # cd /etc/ [enter/↑/↓/ctrl+c]
 # /etc >
 
-from thebleep.utils import command_word_index, raw_script_parts
+from thebleep.utils import command_word_index, replace_command_word
 
 
 def match(command):
@@ -19,9 +19,8 @@ def match(command):
 
 
 def get_new_command(command):
-    parts = raw_script_parts(command.script)
-    start = command_word_index(parts)
-    return command.script.replace(parts[start], 'cd', 1)
+    start = command_word_index(command.script_parts)
+    return replace_command_word(command.script, start, 'cd')
 
 
 priority = 900

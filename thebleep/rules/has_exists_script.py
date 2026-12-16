@@ -1,7 +1,8 @@
 import os
 from thebleep.shells import shell
 from thebleep.specific.sudo import sudo_support
-from thebleep.utils import command_word_index, raw_script_parts
+from thebleep.utils import (command_word_index, raw_script_parts,
+                            replace_command_word)
 
 
 def _bare(word):
@@ -30,7 +31,7 @@ def get_new_command(command):
     parts = raw_script_parts(command.script)
     start = command_word_index(parts)
     target = parts[start]
-    fixed = command.script.replace(target, './' + target, 1)
+    fixed = replace_command_word(command.script, start, './' + target)
     # `./script.sh` on a file nobody marked executable only trades `command not
     # found` for `permission denied`; the file needs the bit as well.
     if not os.access(command.script_parts[start], os.X_OK):
